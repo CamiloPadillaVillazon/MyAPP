@@ -11,6 +11,7 @@ import com.example.myapplication.features.login.presentation.LoginScreen
 import com.example.myapplication.features.login.presentation.LoginViewModel
 import com.example.myapplication.features.profile.presentation.ProfileScreen
 import org.koin.androidx.compose.koinViewModel
+import com.example.myapplication.features.movie.presentation.MovieScreen
 
 @Composable
 fun AppNavigation() {
@@ -18,7 +19,7 @@ fun AppNavigation() {
 
     NavHost(
         navController = navController,
-        startDestination = Screen.Login.route
+        startDestination = Screen.Profile.route
     ) {
         composable(Screen.Github.route) {
             GithubScreen(modifier = Modifier)
@@ -42,8 +43,12 @@ fun AppNavigation() {
             )
         }
         composable(Screen.Movie.route) {
-            val vm: com.example.myapplication.features.movie.presentation.MovieViewModel = koinViewModel()
-            com.example.myapplication.features.movie.presentation.MovieScreen(vm)
+            MovieScreen()
+//            val vm: com.example.myapplication.features.movie.presentation.MovieViewModel = koinViewModel()
+//            com.example.myapplication.features.movie.presentation.MovieScreen(vm)
+
+
+
         }
 
     }
